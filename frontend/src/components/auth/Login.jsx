@@ -31,10 +31,10 @@ const Login = () => {
   try {
     dispatch(setLoading(true));
      const res= await axios.post(`${USER_API_END_POINT}/login`,input,{
-      headers:{
-        "Content-Type":"application/json"
+      headers:{  // how interprete backend
+        "Content-Type":"application/json"//specify what type of data we are sending
       },
-      withCredentials:true,
+      withCredentials:true,//it allows us to send cookies along with the request
      });
      if(res.data.success){
       dispatch(setUser(res.data.user));
